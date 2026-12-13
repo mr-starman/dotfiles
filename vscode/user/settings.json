@@ -7,6 +7,14 @@
         "*.html.erb": "erb",
         "*.heex": "phoenix-heex"
     },
+    "[csharp]": {
+        "editor.defaultFormatter": "csharpier.csharpier-vscode",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit",
+            "source.fixAll": "explicit"
+        }
+    },
     "[elixir]": {
         "editor.formatOnSave": true,
         "editor.defaultFormatter": "JakeBecker.elixir-ls"
@@ -39,7 +47,9 @@
         "statusBar.noFolderBackground": "#005f5f",
         "statusBar.debuggingBackground": "#005f5f",
         "statusBar.foreground": "#ffffff",
-        "statusBar.debuggingForeground": "#ffffff"
+        "statusBar.debuggingForeground": "#ffffff",
+        "statusBarItem.prominentBackground": "#005f5f",
+        "statusBarItem.prominentForeground": "#ffffff"
     },
     "vim.normalModeKeyBindingsNonRecursive": [
         {
@@ -105,5 +115,33 @@
     "vim.sneakUseIgnorecaseAndSmartcase": true,
     "search.smartCase": true,
     "sqlens.maxRows": 1000,
-    "sqlens.export.numberStyle": "comma"
+    "sqlens.export.numberStyle": "comma",
+    "pgsql.serverGroups": [
+        {
+            "name": "Servers",
+            "id": "E775CF3A-020E-4C30-B048-4021A343B239",
+            "isDefault": true
+        }
+    ],
+    "pgsql.connections": [
+        {
+            "id": "BA2973E2-C5CC-45CF-8283-18A7ABF84425",
+            "groupId": "E775CF3A-020E-4C30-B048-4021A343B239",
+            "authenticationType": "SqlLogin",
+            "connectTimeout": 15,
+            "applicationName": "vscode-pgsql",
+            "clientEncoding": "utf8",
+            "sslmode": "prefer",
+            "savePassword": true,
+            "sslRootCertMode": "none",
+            "user": "finora",
+            "password": "",
+            "database": "finora",
+            "server": "localhost",
+            "profileName": "localhost, finora (finora)",
+            "sshPassword": "",
+            "profileOrigin": "parameters",
+            "expiresOn": 0
+        }
+    ]
 }
