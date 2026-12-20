@@ -33,7 +33,7 @@ alias v=vim
 alias z='7z a -t7z -m0=lzma2 -mx=9 -mhe=on -p -r'
 
 # ls
-alias l='ls -lh --color | $PAGER'
+alias ll='ls -lh --color | $PAGER'
 alias la='ls -ahl --color | $PAGER'
 alias ls='LC_COLLATE=C ls -h --group-directories-first --color=auto'
 alias lsd="ls -lF --color | grep --color=never '^d' | \$PAGER"
