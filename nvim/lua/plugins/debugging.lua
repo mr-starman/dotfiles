@@ -93,6 +93,16 @@ return {
           },
         }
       end
+
+      local netcoredbg = vim.fn.stdpath("data") .. "/mason/bin/netcoredbg"
+      local coreclr = {
+        type = "executable",
+        command = netcoredbg,
+        args = { "--interpreter=vscode" },
+      }
+      dap.adapters.coreclr = coreclr -- used by roslyn.nvim and the configs below
+      dap.adapters.netcoredbg = coreclr -- used by neotest-vstest
+      dap.configurations.cs = require("config.dotnet").dap_configurations
     end,
     dependencies = {
       {

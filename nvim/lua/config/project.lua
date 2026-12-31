@@ -8,6 +8,12 @@ local markers = {
   "pyproject.toml",
   "setup.py",
   "Makefile",
+  function(name)
+    return name:match("%.slnx?$") ~= nil
+  end,
+  function(name)
+    return name:match("%.csproj$") ~= nil
+  end,
 }
 
 function M.root(bufnr)

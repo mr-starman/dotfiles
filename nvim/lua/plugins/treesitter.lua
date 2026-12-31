@@ -26,6 +26,7 @@ return {
         "markdown_inline",
         "python",
         "query",
+        "razor",
         "rust",
         "toml",
         "tsx",
@@ -55,7 +56,9 @@ return {
           "markdown",
           "python",
           "query",
+          "razor",
           "rust",
+          "sh",
           "toml",
           "typescript",
           "typescriptreact",
@@ -74,30 +77,42 @@ return {
     branch = "main",
     event = { "BufReadPost", "BufNewFile" },
     dependencies = { "nvim-treesitter/nvim-treesitter" },
-    opts = {
-      select = {
-        lookahead = true,
-        selection_modes = {
-          ["@function.outer"] = "V",
-          ["@class.outer"] = "V",
+    config = function()
+      require("nvim-treesitter-textobjects").setup({
+        select = {
+          lookahead = true,
+          selection_modes = {
+            ["@function.outer"] = "V",
+            ["@class.outer"] = "V",
+          },
         },
-        keymaps = {
-          ["af"] = "@function.outer",
-          ["if"] = "@function.inner",
-          ["ac"] = "@class.outer",
-          ["ic"] = "@class.inner",
-        },
-      },
-      move = {
-        goto_next_start = {
-          ["]f"] = "@function.outer",
-          ["]c"] = "@class.outer",
-        },
-        goto_previous_start = {
-          ["[f"] = "@function.outer",
-          ["[c"] = "@class.outer",
-        },
-      },
-    },
+      })
+
+      -- The main branch no longer creates keymaps from its options.
+      for lhs, query in pairs({
+        af = "@function.outer",
+        ["if"] = "@function.inner",
+        ac = "@class.outer",
+        ic = "@class.inner",
+      }) do
+        vim.keymap.set({ "x", "o" }, lhs, function()
+          require("nvim-treesitter-textobjects.select").select_textobject(query, "textobjects")
+        end, { desc = "Select " .. query })
+      end
+
+      for key, query in pairs({ f = "@function.outer", c = "@class.outer" }) do
+        for prefix, method in pairs({ ["]"] = "goto_next_start", ["["] = "goto_previous_start" }) do
+          local lhs = prefix .. key
+          vim.keymap.set({ "n", "x", "o" }, lhs, function()
+            -- Keep the builtin ]c/[c (next/previous change) in diff windows.
+            if key == "c" and vim.wo.diff then
+              vim.cmd.normal({ vim.v.count1 .. lhs, bang = true })
+              return
+            end
+            require("nvim-treesitter-textobjects.move")[method](query, "textobjects")
+          end, { desc = method:gsub("_", " ") .. " " .. query })
+        end
+      end
+    end,
   },
 }

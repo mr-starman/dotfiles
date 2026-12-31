@@ -32,10 +32,7 @@ return {
           "taplo",
           "ts_ls",
         },
-        automatic_installation = false,
-        automatic_setup = false,
         automatic_enable = false,
-        handlers = nil,
       })
     end,
   },
@@ -57,7 +54,9 @@ return {
         "isort",
         "jsonlint",
         "markdownlint",
+        "netcoredbg",
         "prettier",
+        "roslyn-language-server",
         "shfmt",
         "shellcheck",
         "stylua",
@@ -84,25 +83,20 @@ return {
     },
     event = { "BufReadPre", "BufNewFile" },
     config = function()
-      if vim.g.lsp_config_loaded then
-        return
-      end
-      vim.g.lsp_config_loaded = true
-
-      local capabilities = require("cmp_nvim_lsp").default_capabilities()
+      -- Applies to every server, including ones enabled by plugins (roslyn.nvim).
+      vim.lsp.config("*", { capabilities = require("cmp_nvim_lsp").default_capabilities() })
 
       local servers = {
-        tailwindcss = { capabilities = capabilities },
-        html = { capabilities = capabilities },
-        lua_ls = { capabilities = capabilities },
-        gopls = { capabilities = capabilities },
-        ts_ls = { capabilities = capabilities },
-        taplo = { capabilities = capabilities },
-        bashls = { capabilities = capabilities },
-        basedpyright = { capabilities = capabilities },
-        ruff = { capabilities = capabilities },
+        tailwindcss = {},
+        html = {},
+        lua_ls = {},
+        gopls = {},
+        ts_ls = {},
+        taplo = {},
+        bashls = {},
+        basedpyright = {},
+        ruff = {},
         rust_analyzer = {
-          capabilities = capabilities,
           settings = {
             ["rust-analyzer"] = {
               imports = {
@@ -135,6 +129,11 @@ return {
           source = true,
         },
         severity_sort = true,
+        jump = {
+          on_jump = function(_, bufnr)
+            vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+          end,
+        },
         virtual_text = {
           source = "if_many",
           spacing = 2,
@@ -142,6 +141,7 @@ return {
       })
 
       vim.api.nvim_create_autocmd("LspAttach", {
+        group = vim.api.nvim_create_augroup("lsp-attach-keys", { clear = true }),
         callback = function(args)
           local c = vim.lsp.get_client_by_id(args.data.client_id)
           if not c then
@@ -154,6 +154,8 @@ return {
           local opts = { buffer = args.buf }
           if c.name == "rust_analyzer" then
             require("config.rust").on_attach(c, args.buf)
+          elseif c.name == "roslyn" then
+            require("config.dotnet").on_attach(c, args.buf)
           end
           vim.keymap.set(
             "n",
@@ -189,10 +191,10 @@ return {
       })
 
       vim.keymap.set("n", "[d", function()
-        vim.diagnostic.jump({ count = -1, float = true })
+        vim.diagnostic.jump({ count = -1 })
       end, { desc = "Previous diagnostic" })
       vim.keymap.set("n", "]d", function()
-        vim.diagnostic.jump({ count = 1, float = true })
+        vim.diagnostic.jump({ count = 1 })
       end, { desc = "Next diagnostic" })
       vim.keymap.set(
         "n",
