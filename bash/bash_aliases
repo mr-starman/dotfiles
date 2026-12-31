@@ -98,7 +98,11 @@ alias ...="cd ../.."
 alias ....="cd ../../.."
 alias .....="cd ../../../.."
 # shellcheck disable=SC2012
-cd() { builtin cd "$@" && ls -lh --color | less; }
+cd() {
+  builtin cd "$@" || return
+  # Only list for a person at a terminal, so x=$(cd dir && pwd) stays clean.
+  if [[ -t 1 ]]; then ls -lh --color | less; fi
+}
 mkcd() { mkdir "$1" && cd "$1" || return; }
 
 # opencode
@@ -108,9 +112,11 @@ alias ocu='opencode update --method curl'
 alias ocs='opencode serve'
 
 #snapper
-alias snap='snapper -c root -d'
-alias snaps='snapper ls'
-alias snapback='sudo snapper-rollback'
+if command -v snapper >/dev/null; then
+  alias snap='snapper -c root -d'
+  alias snaps='snapper ls'
+  alias snapback='sudo snapper-rollback'
+fi
 
 #yay
 # search aur and install
