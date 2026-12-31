@@ -1,5 +1,4 @@
 {
-  "Comment.nvim": { "branch": "master", "commit": "e30b7f2008e52442154b66f7c519bfd2f1e32acb" },
   "LuaSnip": { "branch": "master", "commit": "8f449f085441b134cc7c14f7b4cb55b881f6871a" },
   "alpha-nvim": { "branch": "main", "commit": "764cb9e230ac64c22074085a89dfc2b59ef42ea0" },
   "catppuccin": { "branch": "main", "commit": "0fc09c2756ba025daca0ade5134665cadd78c5c9" },
