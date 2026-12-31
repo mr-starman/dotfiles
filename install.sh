@@ -79,7 +79,7 @@ install_tpm() {
     return
   fi
   if [ -d "$tpm_dir" ]; then
-    if find "$tpm_dir" -mindepth 1 -print -quit | grep -q .; then
+    if [ -n "$(find "$tpm_dir" -mindepth 1 -print -quit)" ]; then
       printf 'Cannot install TPM: non-empty invalid directory at %s\n' "$tpm_dir" >&2
       return 1
     fi
