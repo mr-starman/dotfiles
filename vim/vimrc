@@ -8,7 +8,6 @@ set autoread
 set cursorline
 set display+=lastline
 set expandtab
-set exrc
 set formatoptions+=j
 set hidden
 set history=500
